@@ -1,0 +1,47 @@
+{
+    "name": "rugbyapi/php-sdk",
+    "description": "Official PHP client for the Rugby API: rugby union results since 1871, sevens and rugby league, fixtures, live scores, league tables, lineups, players and analytics.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "rugby",
+        "rugby api",
+        "rugby data",
+        "rugby union",
+        "rugby league",
+        "rugby sevens",
+        "six nations",
+        "rugby world cup",
+        "live scores",
+        "fixtures",
+        "league table",
+        "sports data",
+        "sports api",
+        "sdk"
+    ],
+    "homepage": "https://rugbyapi.com",
+    "support": {
+        "docs": "https://rugbyapi.com/documentation",
+        "issues": "https://github.com/RugbyAPI/php-sdk/issues",
+        "source": "https://github.com/RugbyAPI/php-sdk"
+    },
+    "authors": [
+        {
+            "name": "Rugby API",
+            "homepage": "https://rugbyapi.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "RugbyApi\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "php tests/run.php"
+    }
+}
