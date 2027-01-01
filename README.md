@@ -22,7 +22,7 @@ That runs on the free key.
 - [Install](#install)
 - [Quick start](#quick-start)
 - [What the free key opens](#what-the-free-key-opens)
-- [Recipes](#recipes): [find a team](#find-a-team) · [league table](#a-league-table) · [lineups and timeline](#lineups-and-the-scoring-timeline) · [form and head to head](#form-and-head-to-head) · [player career](#a-players-career) · [top scorers](#top-scorers-of-a-season) · [beyond the score](#beyond-the-score) · [analytics](#analytics) · [Test ratings](#test-ratings) · [on a web page](#on-a-web-page)
+- [Recipes](#recipes): [find a team](#find-a-team) · [league table](#a-league-table) · [lineups and timeline](#lineups-and-the-scoring-timeline) · [form and head to head](#form-and-head-to-head) · [player career](#a-players-career) · [top scorers](#top-scorers-of-a-season) · [beyond the score](#beyond-the-score) · [analytics](#analytics) · [Test ratings](#test-ratings) · [keep an answer for a while](#keep-an-answer-for-a-while)
 - [Every endpoint](#every-endpoint)
 - [Paging](#paging)
 - [Errors](#errors)
@@ -53,7 +53,7 @@ composer require rugbyapi/php-sdk
 
 PHP 8.1 or newer with curl, which almost every host has. It uses nothing else.
 
-Without Composer, copy the `src` folder to your site and `require 'src/autoload.php';`.
+Without Composer, copy the `src` folder to your project and `require 'src/autoload.php';`.
 
 ## Quick start
 
@@ -200,9 +200,9 @@ $rugby->teams->rankings('1999-11-06');                           // as they stoo
 
 These are the Rugby API's own ratings of the men's national sides, worked out from every Test since 1871.
 
-### On a web page
+### Keep an answer for a while
 
-Ask once, keep the answer for a while, and show every visitor the same copy. Your key stays on the server, and a page with many visitors costs one lookup an hour:
+Ask once and keep the answer, so a page of your own costs one lookup an hour, however often you open it:
 
 ```php
 $file = __DIR__ . '/table.json';
@@ -219,7 +219,7 @@ foreach (json_decode(file_get_contents($file), true) as $r) {
 echo "</table>\n";
 ```
 
-The free key opens league tables and fixtures, so a club site can run on it.
+The free key opens league tables and fixtures.
 
 ## Every endpoint
 
@@ -396,7 +396,7 @@ Any path can also be asked for directly: `$rugby->get('/v1/teams/{id}/squad', ['
 
 **How far back do results go?** To the first Test in 1871. Lineups and timelines are mostly on recent seasons.
 
-**Does it work in WordPress and Laravel?** Yes. It is plain PHP with no other packages, so it fits any site. Keep the answers for a while, as [on a web page](#on-a-web-page) shows.
+**Does it work in Laravel and Symfony?** Yes. It is plain PHP with no other packages, so it fits any project.
 
 **Is there a version for another language?** Yes: [Python](https://github.com/RugbyAPI/python-sdk) and [R](https://github.com/RugbyAPI/r-sdk).
 
